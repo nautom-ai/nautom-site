@@ -1,225 +1,138 @@
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
-import { motion } from "framer-motion";
+import { useRef, useState, type FormEvent } from "react";
+import { Arrow } from "@/components/landing/Shared";
+
+type Status = "editing" | "review" | "sending" | "sent" | "error";
 
 export default function Contact() {
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    company: "",
-    message: "",
-  });
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
-    "idle"
-  );
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [status, setStatus] = useState<Status>("editing");
+  const review = useRef<HTMLHeadingElement>(null);
+  const message = useRef<HTMLTextAreaElement>(null);
+  const sending = useRef(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  function editField(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
+    const { name, value } = e.currentTarget;
+    e.currentTarget.setCustomValidity(value.trim() ? "" : "Completá este campo.");
+    setForm((previous) => ({ ...previous, [name]: value }));
+  }
+
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (status === "editing") {
+      setStatus("review");
+      requestAnimationFrame(() => review.current?.focus());
+      return;
+    }
+    if (sending.current || status === "sent") return;
+    sending.current = true;
     setStatus("sending");
-
     try {
-      const res = await fetch("/api/contact", {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
-
-      if (res.ok) {
-        setStatus("sent");
-        setForm({ name: "", email: "", phone: "", company: "", message: "" });
-      } else {
-        setStatus("error");
-      }
+      setStatus(response.ok ? "sent" : "error");
     } catch {
       setStatus("error");
+    } finally {
+      sending.current = false;
     }
-  };
-
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
-  };
+  }
 
   return (
-    <section className="py-6 md:py-12">
-      <div className="max-w-3xl mx-auto px-gutter">
-        {/* Back button */}
-        <motion.div
-          initial={{ opacity: 0, x: -10 }}
-          animate={{ opacity: 1, x: 0 }}
-          className="mb-4"
-        >
-          <Link
-            href="/"
-            className="w-10 h-10 rounded-full bg-primary flex items-center justify-center hover:bg-accent-700 transition-colors inline-flex"
-            aria-label="Volver"
-          >
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 16 16"
-              fill="none"
-              className="text-white"
-            >
-              <path
-                d="M10 12L6 8L10 4"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </Link>
-        </motion.div>
-
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="text-center mb-6"
-        >
-          <div className="flex items-center justify-center gap-3 mb-1">
-            <div className="w-1 h-6 bg-primary rounded-full" />
-            <h1 className="text-2xl md:text-3xl font-mono font-bold text-white">
-              Hablemos de tu proyecto
-            </h1>
-          </div>
-          <p className="text-muted text-base">
-            Contanos tu desafío, nosotros tenemos la solución
+    <div className="landing">
+      <section className="wrap inside split">
+        <div>
+          <h1>
+            Contanos
+            <br />
+            tu caso<span>.</span>
+          </h1>
+          <p className="sub">
+            ¿Qué tarea le saca tiempo a tu equipo? Coordinamos una charla de 30 minutos para ver si tiene
+            sentido automatizarla.
           </p>
-        </motion.div>
-
-        {/* Form */}
-        <motion.form
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          onSubmit={handleSubmit}
-          className="space-y-4"
-        >
-          {/* Row 1 */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label htmlFor="name" className="block text-sm text-muted mb-1">
-                Nombre
-              </label>
+        </div>
+        {status === "sent" ? (
+          <p role="status" className="sub">
+            Gracias por escribirnos. Recibimos tu consulta.
+          </p>
+        ) : (
+          <form className="form" method="post" onSubmit={submit}>
+            <div hidden={status !== "editing"}>
+              <p>Podés revisar el mensaje antes de enviarlo.</p>
+              <label htmlFor="name">Nombre</label>
               <input
-                type="text"
+                required
                 id="name"
                 name="name"
+                autoComplete="name"
                 value={form.name}
-                onChange={handleChange}
-                placeholder="Juan Perez"
-                required
-                className="w-full bg-card border border-card-border rounded-lg px-3 py-2 text-white placeholder:text-muted/50 focus:outline-none focus:border-primary transition-colors"
+                onChange={editField}
               />
-            </div>
-            <div>
-              <label htmlFor="email" className="block text-sm text-muted mb-1">
-                Email
-              </label>
+              <label htmlFor="email">Email</label>
               <input
-                type="email"
+                required
                 id="email"
                 name="email"
+                type="email"
+                autoComplete="email"
                 value={form.email}
-                onChange={handleChange}
-                placeholder="ejemplo@email.com"
+                onChange={editField}
+              />
+              <label htmlFor="message">¿Cómo lo resuelven hoy?</label>
+              <textarea
                 required
-                className="w-full bg-card border border-card-border rounded-lg px-3 py-2 text-white placeholder:text-muted/50 focus:outline-none focus:border-primary transition-colors"
+                ref={message}
+                id="message"
+                name="message"
+                rows={4}
+                value={form.message}
+                onChange={editField}
+                placeholder="Por ejemplo, cada mañana cruzamos dos planillas…"
               />
+              <button className="button" type="submit">
+                Revisar mensaje <Arrow />
+              </button>
             </div>
-          </div>
-
-          {/* Row 2 */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label htmlFor="phone" className="block text-sm text-muted mb-1">
-                Teléfono
-              </label>
-              <input
-                type="tel"
-                id="phone"
-                name="phone"
-                value={form.phone}
-                onChange={handleChange}
-                placeholder="+54 11 1234-5678"
-                className="w-full bg-card border border-card-border rounded-lg px-3 py-2 text-white placeholder:text-muted/50 focus:outline-none focus:border-primary transition-colors"
-              />
-            </div>
-            <div>
-              <label
-                htmlFor="company"
-                className="block text-sm text-muted mb-1"
-              >
-                Empresa
-              </label>
-              <input
-                type="text"
-                id="company"
-                name="company"
-                value={form.company}
-                onChange={handleChange}
-                placeholder="Tu empresa"
-                className="w-full bg-card border border-card-border rounded-lg px-3 py-2 text-white placeholder:text-muted/50 focus:outline-none focus:border-primary transition-colors"
-              />
-            </div>
-          </div>
-
-          {/* Message */}
-          <div>
-            <label htmlFor="message" className="block text-sm text-muted mb-1">
-              Mensaje
-            </label>
-            <textarea
-              id="message"
-              name="message"
-              value={form.message}
-              onChange={handleChange}
-              placeholder="Contanos sobre tu proyecto o desafío..."
-              rows={3}
-              required
-              className="w-full bg-card border border-card-border rounded-lg px-3 py-2 text-white placeholder:text-muted/50 focus:outline-none focus:border-primary transition-colors resize-none"
-            />
-          </div>
-
-          {/* Submit */}
-          <div className="text-center">
-            <button
-              type="submit"
-              disabled={status === "sending"}
-              className="bg-primary text-white font-medium px-10 py-3 rounded-full hover:bg-accent-700 transition-colors disabled:opacity-50"
-            >
-              {status === "sending" ? "Enviando..." : "Enviar mensaje"}
-            </button>
-          </div>
-
-          {/* Status messages */}
-          {status === "sent" && (
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="text-center text-green-400"
-            >
-              Mensaje enviado con éxito. Te respondemos pronto.
-            </motion.p>
-          )}
-          {status === "error" && (
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="text-center text-red-400"
-            >
-              Algo salió mal. Por favor, intentá de nuevo.
-            </motion.p>
-          )}
-        </motion.form>
-      </div>
-    </section>
+            {status !== "editing" && (
+              <div id="draft">
+                <h2 ref={review} tabIndex={-1}>
+                  Tu borrador
+                </h2>
+                <p>
+                  {form.name}
+                  {"\n"}
+                  {form.email}
+                  {"\n\n"}
+                  {form.message}
+                </p>
+                {status === "error" && (
+                  <p role="alert">No pudimos enviar el mensaje. Revisá los datos o volvé a intentar.</p>
+                )}
+                <div className="actions">
+                  <button className="button" type="submit" disabled={status === "sending"}>
+                    {status === "sending" ? "Enviando…" : "Enviar consulta"}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={status === "sending"}
+                    onClick={() => {
+                      setStatus("editing");
+                      requestAnimationFrame(() => message.current?.focus());
+                    }}
+                  >
+                    Seguir editando
+                  </button>
+                </div>
+              </div>
+            )}
+          </form>
+        )}
+      </section>
+    </div>
   );
 }

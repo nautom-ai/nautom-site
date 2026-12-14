@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Space_Mono, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
+import "@/components/landing/landing.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageTransition from "@/components/PageTransition";
@@ -9,24 +10,28 @@ import { SERVICES } from "@/lib/services";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
-const spaceMono = Space_Mono({
-  weight: ["400", "700"],
-  subsets: ["latin"],
+const spaceMono = localFont({
+  src: [
+    { path: "./fonts/SpaceMono-Regular.ttf", weight: "400" },
+    { path: "./fonts/SpaceMono-Bold.ttf", weight: "700" },
+  ],
   variable: "--font-space-mono",
   display: "swap",
 });
 
-const inter = Inter({
-  subsets: ["latin"],
+const inter = localFont({
+  src: "./fonts/Inter-Regular.ttf",
   variable: "--font-inter",
   display: "swap",
 });
 
+const title = "Nautom — Agentes de IA para tu PyME";
+const description = "Construimos la infraestructura que conecta agentes de IA con tus sistemas y las reglas de tu negocio. Probá ejemplos de cotizaciones, reservas y lectura de remitos.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Nautom — Estudio de servicios de IA para empresas argentinas",
-  description:
-    "Estudio de servicios de IA para empresas argentinas de 50 a 600 personas. Sistemas a medida y agentes de IA para sacar trabajo manual de tu operación. Los construimos y seguimos mejorando con vos.",
+  title,
+  description,
   keywords: [
     "estudio de servicios de IA",
     "IA para empresas Argentina",
@@ -45,17 +50,15 @@ export const metadata: Metadata = {
     apple: "/favicon-512.svg",
   },
   openGraph: {
-    title: "Nautom — Estudio de servicios de IA",
-    description:
-      "Sistemas y agentes de IA para que tu operación deje de depender de planillas. Para empresas argentinas de 50 a 600 personas.",
+    title,
+    description,
     url: "/",
     ...OPEN_GRAPH_BASE,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nautom — Estudio de servicios de IA",
-    description:
-      "Sistemas y agentes de IA para que tu operación deje de depender de planillas. Para empresas argentinas de 50 a 600 personas.",
+    title,
+    description,
   },
 };
 
@@ -83,7 +86,7 @@ const siteJsonLd = {
         height: 512,
       },
       description:
-        "Estudio de servicios de IA para empresas argentinas de 50 a 600 personas. Construye sistemas de gestión a medida, agentes de IA, automatizaciones y tableros para sacar trabajo manual de la operación, y los sigue mejorando con cada equipo. También construye y opera productos digitales con integración de WhatsApp Business.",
+        "Estudio de Buenos Aires que construye infraestructura para agentes de IA, sistemas de gestión a medida, automatizaciones y tableros para PyMEs. Conecta los sistemas con las reglas de cada negocio y opera productos digitales con WhatsApp Business.",
       foundingDate: "2023",
       foundingLocation: { "@type": "Place", name: "Buenos Aires, Argentina" },
       founder: founders.map(({ id }) => ({ "@id": id })),

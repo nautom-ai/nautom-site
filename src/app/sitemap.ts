@@ -9,31 +9,31 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: SITE_URL,
-      lastModified: new Date("2026-10-04"),
+      lastModified: new Date("2026-12-14"),
       changeFrequency: "weekly",
       priority: 1,
     },
     {
       url: `${SITE_URL}/casos`,
-      lastModified: new Date("2026-10-04"),
+      lastModified: new Date("2026-12-14"),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${SITE_URL}/productos`,
-      lastModified: new Date("2026-10-04"),
+      lastModified: new Date("2026-12-14"),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${SITE_URL}/about`,
-      lastModified: new Date("2026-10-04"),
+      lastModified: new Date("2026-12-14"),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${SITE_URL}/contact`,
-      lastModified: new Date("2026-10-04"),
+      lastModified: new Date("2026-12-14"),
       changeFrequency: "monthly",
       priority: 0.8,
     },

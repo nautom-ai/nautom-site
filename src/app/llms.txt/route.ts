@@ -10,9 +10,9 @@ const services = SERVICES.map(({ title, text }) => `- **${title}.** ${text}`).jo
 
 const body = `# Nautom
 
-> Nautom es un estudio de servicios de IA para empresas argentinas de 50 a 600 personas. Construye sistemas de gestión a medida, agentes de IA y automatizaciones que le sacan trabajo manual a la operación, conectados a lo que el equipo ya usa, y se queda a seguir mejorándolos.
+> Nautom construye infraestructura para agentes de IA en PyMEs argentinas. Conecta los sistemas del equipo y convierte las reglas del negocio en pruebas para detectar errores cuando cambia el software.
 
-Nació en 2023 en Buenos Aires. Lo fundaron Juan Gómez Naar e Ignacio Ramognino. Como camino secundario, diseña, construye y opera productos digitales con web, app, cobros y avisos por WhatsApp Business, para clientes como Locker Company y en productos propios como Nautom Alojamientos y Nautom Gestión.
+Juan Gómez Naar e Ignacio Ramognino fundaron Nautom en Buenos Aires en 2023. El estudio también desarrolla y opera productos para clientes y plataformas propias.
 
 ## Qué incluye el servicio
 
@@ -20,20 +20,21 @@ ${services}
 
 ## Casos
 
-- [El Jumillano](${SITE_URL}/casos#c-jum): distribuidor #1 de Agua IVESS, con casi 600 personas y 4 sociedades. La operación que atiende a sus 158.000 clientes activos corre sobre el sistema que construyó Nautom: unos 190 repartos diarios y 7 áreas conectadas, con liquidaciones del personal, distribución diaria, personal y asistencia, atención, calidad y ventas, integrado a unos 10 sistemas. Cada mañana cruza repartos y fichadas para dejar las diferencias listas para revisar.
-- [Impacto Positivo · Impacto+](${SITE_URL}/casos#c-imp): más de 2.000 servicios activos y cero intervención manual en la facturación mensual.
-- [Altis Viajes](${SITE_URL}/casos#c-alt): sistema de gestión de la agencia, con cotizaciones que el cliente acepta online e IA que extrae los datos de facturas, itinerarios y liquidaciones de operadores.
-- [Peerforum · Pulse](${SITE_URL}/casos#c-pul): sistema de gestión y monitoreo de los foros, la asistencia y las acciones de retención, con segmentación de miembros por compromiso y riesgo de baja.
+- [Altis Viajes](${SITE_URL}/casos#c-alt) usa IA para extraer datos de itinerarios, facturas y liquidaciones. El viajero puede aceptar su propuesta en línea.
+- [Impacto Positivo](${SITE_URL}/casos#c-imp) conecta la cobranza con la facturación mensual automática en Impacto+.
+- [El Jumillano](${SITE_URL}/casos#c-jum) coordina unos 190 repartos diarios y asigna los reclamos a quien hizo cada ruta.
+- [Peerforum](${SITE_URL}/casos#c-pul) usa Pulse para seguir la asistencia y participación de los miembros de sus foros.
 
 ## Páginas
 
-- [Inicio](${SITE_URL}/): ejemplos de distribución, facturación y cotizaciones con capturas reales, el caso de El Jumillano, cómo trabajamos, servicios, productos y preguntas frecuentes.
-- [Casos](${SITE_URL}/casos): el detalle de los sistemas que construimos y capturas reales.
-- [Productos](${SITE_URL}/productos): Locker Company, Nautom Alojamientos y Nautom Gestión.
-- [WhatsApp Business](${SITE_URL}/productos#whatsapp): cómo operamos las integraciones en nombre de cada negocio.
-- [Preguntas frecuentes](${SITE_URL}/#preguntas): plazos, costos, herramientas y qué pasa después de la entrega.
-- [Nosotros](${SITE_URL}/about): quiénes somos, cómo trabajamos y qué nos define.
-- [Contacto](${SITE_URL}/contact): formulario para contar un caso.
+- [Inicio](${SITE_URL}/) y [simulaciones](${SITE_URL}/#agentes) de cotizaciones, reservas, remitos, eventos y reuniones. Los datos de los ejemplos son ficticios.
+- [Cómo trabajamos](${SITE_URL}/#como) muestra cómo se prueba una regla comercial.
+- [Casos](${SITE_URL}/casos) reúne trabajos reales ilustrados con datos ficticios.
+- [Productos](${SITE_URL}/productos) incluye Locker Company, Nautom Alojamientos y Nautom Gestión.
+- [WhatsApp Business](${SITE_URL}/productos#whatsapp) explica cómo operamos las integraciones en nombre de cada negocio.
+- [Preguntas frecuentes](${SITE_URL}/#preguntas) sobre el servicio, plazos, costos y herramientas.
+- [Nosotros](${SITE_URL}/about) presenta a los cofundadores.
+- [Contacto](${SITE_URL}/contact) permite revisar y enviar una consulta.
 
 ## Optional
 

@@ -121,10 +121,10 @@
   border-radius: 3px;
 }
 
-/* Smooth scroll; anchors clear the sticky nav */
+/* La cabecera está en el flujo normal, también en móvil. */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 88px;
+  scroll-padding-top: 18px;
 }
 
 

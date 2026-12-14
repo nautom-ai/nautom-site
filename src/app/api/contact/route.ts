@@ -15,7 +15,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    await resend.emails.send({
+    const { error } = await resend.emails.send({
       from: "Nautom Contact <contact@nautom.com>",
       to: "juan@nautom.com",
       replyTo: email,
@@ -30,6 +30,11 @@ export async function POST(req: NextRequest) {
         message,
       ].join("\n"),
     });
+
+    // Resend también informa rechazos en el resultado, sin lanzar una excepción.
+    if (error) {
+      return NextResponse.json({ error: "Failed to send message." }, { status: 502 });
+    }
 
     return NextResponse.json({ success: true });
   } catch (error) {

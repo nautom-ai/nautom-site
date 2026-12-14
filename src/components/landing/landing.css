@@ -1,0 +1,1972 @@
+/* Estilos de las páginas comerciales. Los legales y el pie conservan sus estilos. */
+main:has(> .landing) {
+  background: var(--color-surface);
+  min-height: calc(100svh - 94px);
+}
+
+.landing {
+  --font-sans: var(--font-inter), sans-serif;
+  --font-mono: var(--font-space-mono), monospace;
+  --bg: var(--color-surface);
+  --ink: var(--color-ink);
+  --secondary: var(--color-ink-2);
+  --sub: var(--color-ink-3);
+  --border: var(--color-line);
+  --night: var(--color-navy-950);
+  --accent: var(--color-accent-700);
+  --copper: var(--color-primary);
+  --gutter: clamp(24px, 6vw, 112px);
+  --gap: clamp(64px, 7.25vw, 115px);
+}
+:where(.landing) * {
+  box-sizing: border-box;
+}
+:where(.landing) [hidden] {
+  display: none !important;
+}
+.landing,
+:where(.landing) figure,
+:where(.landing) h1,
+:where(.landing) h2,
+:where(.landing) h3,
+:where(.landing) p,
+:where(.landing) fieldset,
+:where(.landing) legend {
+  margin: 0;
+  padding: 0;
+}
+.landing {
+  font: 16px/1.55 var(--font-sans);
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+:where(.landing) a {
+  color: inherit;
+  text-decoration: none;
+}
+:where(.landing) button,
+:where(.landing) input,
+:where(.landing) textarea {
+  font: inherit;
+  color: inherit;
+}
+:where(.landing) button,
+:where(.landing) a,
+:where(.landing) summary,
+:where(.landing) label,
+:where(.landing) input[type="radio"] {
+  touch-action: manipulation;
+  cursor: pointer;
+}
+:where(.landing) button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+:where(.landing) img {
+  display: block;
+  max-width: 100%;
+  object-fit: contain;
+}
+:where(.landing) svg {
+  flex: none;
+}
+:where(.landing) :focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+:where(.landing) .wrap {
+  width: min(1280px, 100% - 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: 0;
+  max-width: none;
+}
+:where(.landing) .night {
+  --bg: var(--night);
+  --ink: var(--color-surface);
+  --accent: var(--color-accent-200);
+  --secondary: color-mix(in srgb, var(--color-muted) 48%, var(--ink));
+  --sub: color-mix(in srgb, var(--color-muted) 78%, var(--ink));
+  --border: color-mix(in srgb, var(--color-muted) 21%, transparent);
+  background: var(--bg);
+  color: var(--ink);
+  color-scheme: dark;
+}
+:where(.landing) h1,
+:where(.landing) h2,
+:where(.landing) h3 {
+  font: 700 1em/1.12 var(--font-mono);
+  letter-spacing: -0.065em;
+  text-wrap: balance;
+}
+:where(.landing) h1 {
+  font-size: clamp(46px, 5.1vw, 76px);
+}
+:where(.landing) h2 {
+  font-size: clamp(33px, 3.48vw, 52px);
+}
+:where(.landing) h3 {
+  font-size: clamp(21px, 2vw, 30px);
+}
+:where(.landing) :is(h1, h2, h3) > span {
+  color: var(--copper);
+}
+:where(.landing) p {
+  color: var(--secondary);
+  text-wrap: pretty;
+}
+:where(.landing) .band {
+  padding-block: var(--gap);
+}
+
+/* Navegación */
+:where(.landing) header {
+  position: relative;
+  z-index: 10;
+}
+:where(.landing) .head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+:where(.landing) .head {
+  height: 94px;
+  border-bottom: 1px solid var(--border);
+}
+:where(.landing) .logo,
+:where(.landing) .menu,
+:where(.landing) nav a,
+:where(.landing) .contact,
+:where(.landing) .button,
+:where(.landing) .link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+:where(.landing) nav,
+:where(.landing) .actions,
+:where(.landing) .jump,
+:where(.landing) .section-top {
+  display: flex;
+  align-items: center;
+}
+:where(.landing) nav {
+  gap: clamp(22px, 2.8vw, 46px);
+}
+:where(.landing) .head nav a,
+:where(.landing) .contact {
+  font-size: 15px;
+}
+:where(.landing) .head nav a {
+  color: var(--secondary);
+}
+:where(.landing) .menu {
+  display: none;
+}
+:where(.landing) .contact,
+:where(.landing) .button,
+:where(.landing) .link {
+  gap: 12px;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.015em;
+}
+:where(.landing) .button,
+:where(.landing) .contact {
+  border-radius: 10px;
+  transition:
+    background-color 0.16s,
+    color 0.16s;
+}
+:where(.landing) .contact {
+  border: 1px solid color-mix(in srgb, currentColor 36%, transparent);
+  padding: 0 19px;
+  min-height: 43px;
+}
+:where(.landing) .button {
+  background: var(--color-background);
+  color: var(--color-surface);
+  min-height: 54px;
+  padding: 0 24px;
+}
+:where(.landing) .night .button {
+  background: var(--copper);
+  color: var(--color-navy-950);
+}
+:where(.landing) .actions {
+  gap: 34px;
+}
+:where(.landing) .link svg,
+:where(.landing) .contact svg {
+  transition: transform 0.17s;
+}
+
+/* Portada y maqueta */
+:where(.landing) .hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+:where(.landing) .hero-grid {
+  display: grid;
+  grid-template-columns: 45% 55%;
+  align-items: center;
+  min-height: clamp(560px, 44vw, 700px);
+  padding-block: 42px 46px;
+}
+:where(.landing) .intro {
+  position: relative;
+  z-index: 2;
+  padding: 12px 0 32px;
+}
+:where(.landing) .signal {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--accent);
+  margin-bottom: 28px;
+}
+:where(.landing) .signal svg {
+  color: var(--copper);
+}
+:where(.landing) .intro h1 {
+  font-size: clamp(45px, 5.25vw, 77px);
+  letter-spacing: -0.075em;
+  line-height: 1.09;
+}
+:where(.landing) .intro p {
+  font-size: clamp(18px, 1.42vw, 21px);
+  max-width: 23.4em;
+  margin: 28px 0 36px;
+  letter-spacing: -0.017em;
+}
+:where(.landing) .model {
+  width: 110%;
+  margin-left: -2%;
+  position: relative;
+}
+:where(.landing) .diorama {
+  position: relative;
+  background: var(--night);
+}
+:where(.landing) .factory {
+  width: 100%;
+  mix-blend-mode: lighten;
+  height: auto;
+  mask-image:
+    linear-gradient(to right, transparent, black 1.4%, black 98.5%, transparent),
+    linear-gradient(transparent, black 2.6%, black 92%, transparent);
+  mask-composite: intersect;
+}
+:where(.landing) .routes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--color-surface);
+  stroke-width: 4;
+  stroke-dasharray: 34 800;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 5px var(--copper));
+  opacity: 0;
+}
+
+/* Entrada, lector y resultado */
+:where(.landing) .demo {
+  background: var(--color-paper);
+  padding-block: var(--gap);
+  text-align: center;
+}
+:where(.landing) .sub {
+  font-size: clamp(17px, 1.34vw, 20px);
+  margin-top: 20px;
+  max-width: 52ch;
+  letter-spacing: -0.01em;
+}
+:where(.landing) .experiment {
+  display: grid;
+  grid-template-columns: 31% 38% 31%;
+  align-items: center;
+  text-align: left;
+  max-width: 1110px;
+  margin: 48px auto 36px;
+  isolation: isolate;
+}
+:where(.landing) .source,
+:where(.landing) .quote {
+  position: relative;
+  min-width: 0;
+  box-shadow: 0 20px 35px -18px color-mix(in srgb, var(--color-ink) 19%, transparent);
+  padding: clamp(20px, 2vw, 31px);
+  z-index: 1;
+}
+:where(.landing) .source {
+  background: var(--color-surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+:where(.landing) .file,
+:where(.landing) .receipt,
+:where(.landing) .item,
+:where(.landing) .controls fieldset {
+  display: flex;
+  align-items: center;
+}
+:where(.landing) .file {
+  color: var(--sub);
+  font-size: 14px;
+  gap: 9px;
+}
+:where(.landing) .file svg {
+  color: var(--accent);
+}
+:where(.landing) .item {
+  margin-top: 14px;
+  justify-content: space-between;
+  gap: 8px;
+}
+:where(.landing) .item b,
+:where(.landing) .item strong {
+  font-size: 16px;
+}
+:where(.landing) .item strong {
+  white-space: nowrap;
+}
+:where(.landing) .item strong {
+  font-family: var(--font-mono);
+  letter-spacing: -0.05em;
+}
+:where(.landing) .receipt {
+  justify-content: space-between;
+  font-size: 14px;
+}
+:where(.landing) .order {
+  padding-bottom: 17px;
+  margin-bottom: 17px;
+  border-bottom: 1px dashed var(--border);
+}
+:where(.landing) .order span {
+  font-size: 14px;
+  color: var(--sub);
+}
+:where(.landing) .order p {
+  font-size: 19px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-top: 5px;
+}
+:where(.landing) .machine {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+:where(.landing) .machine img {
+  width: 68%;
+  height: auto;
+  filter: drop-shadow(0 18px 13px color-mix(in srgb, var(--color-ink) 16%, transparent));
+}
+:where(.landing) .wires {
+  position: absolute;
+  top: 32%;
+  width: 100%;
+  height: 44%;
+  stroke-width: 1.5;
+  stroke: var(--copper);
+}
+:where(.landing) .pulse {
+  stroke-width: 4;
+  stroke-dasharray: 13 420;
+  stroke-linecap: round;
+}
+:where(.landing) .quote {
+  background: var(--night);
+  color: var(--color-surface);
+  border-radius: 15px;
+  padding-block: 32px;
+}
+:where(.landing) .receipt {
+  padding-bottom: 21px;
+  border-bottom: 1px dashed var(--color-ink-3);
+  font-size: 14px;
+}
+:where(.landing) .controls fieldset {
+  border: 1px solid var(--border);
+  background: var(--color-surface);
+  border-radius: 50px;
+  margin: auto;
+  padding: 4px;
+  width: fit-content;
+  gap: 3px;
+}
+:where(.landing) .controls label {
+  position: relative;
+}
+:where(.landing) .controls label span {
+  display: block;
+  font-size: 15px;
+  padding: 11px 23px;
+  border-radius: 40px;
+}
+:where(.landing) .controls input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+:where(.landing) .controls input:checked + span {
+  background: var(--color-background);
+  color: var(--color-surface);
+}
+:where(.landing) .controls input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+:where(.landing) .controls small {
+  display: block;
+  margin-top: 12px;
+  color: var(--sub);
+}
+
+:where(.landing) .section-top,
+:where(.landing) .end {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+:where(.landing) .split,
+:where(.landing) .people {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  gap: clamp(36px, 7vw, 112px);
+  align-items: start;
+}
+:where(.landing) .people h2 {
+  font-size: clamp(26px, 2.5vw, 37px);
+  line-height: 1.18;
+}
+:where(.landing) .people p {
+  font-size: clamp(16px, 1.2vw, 18px);
+  margin-top: 18px;
+  line-height: 1.65;
+}
+:where(.landing) .split .link {
+  margin-top: 20px;
+  color: var(--accent);
+}
+
+/* Preguntas y cierre */
+:where(.landing) .questions {
+  border-top: 1px solid var(--border);
+}
+:where(.landing) details {
+  border-bottom: 1px solid var(--border);
+}
+:where(.landing) summary {
+  padding-right: 6px;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 72px;
+  padding-block: 18px;
+  font-size: clamp(16px, 1.2vw, 18px);
+  font-weight: 600;
+  line-height: 1.4;
+}
+:where(.landing) summary::-webkit-details-marker {
+  display: none;
+}
+:where(.landing) details[open] svg {
+  transform: rotate(45deg);
+}
+:where(.landing) details p {
+  margin: 0 32px 22px 0;
+}
+:where(.landing) .end {
+  border-top: 1px solid var(--border);
+  padding-block: var(--gap);
+  gap: 28px;
+}
+:where(.landing) .jump {
+  gap: 6px 26px;
+  flex-wrap: wrap;
+}
+
+/* Equipo y contacto */
+:where(.landing) .inside {
+  padding-block: var(--gap);
+}
+:where(.landing) .inside h1 {
+  font-size: clamp(40px, 4.3vw, 66px);
+}
+:where(.landing) .inside > .sub {
+  margin-bottom: 52px;
+}
+:where(.landing) .jump {
+  padding: 10px 0 24px;
+  gap: 8px 42px;
+}
+:where(.landing) .jump .link svg {
+  transform: rotate(90deg);
+}
+:where(.landing) .people {
+  border-top: 1px solid var(--border);
+  padding-top: 46px;
+}
+:where(.landing) .form p {
+  font-size: 15px;
+  color: var(--sub);
+}
+:where(.landing) .form label {
+  display: block;
+  margin: 24px 0 6px;
+  font-weight: 600;
+}
+:where(.landing) .form input,
+:where(.landing) .form textarea {
+  display: block;
+  width: 100%;
+  padding: 13px 16px;
+  border: 1px solid var(--color-muted);
+  border-radius: 7px;
+  background: var(--color-surface);
+  resize: vertical;
+}
+:where(.landing) .form button {
+  margin-top: 24px;
+}
+:where(.landing) #draft {
+  padding: 24px;
+  background: var(--color-paper);
+  margin-top: 22px;
+  border-radius: 10px;
+}
+:where(.landing) #draft h2 {
+  font-size: 24px;
+}
+:where(.landing) #draft p {
+  margin-top: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+:where(.landing) #draft button[type="button"] {
+  text-decoration: underline;
+  min-height: 44px;
+}
+
+@keyframes trace {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 50;
+  }
+  10%,
+  80% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -560;
+  }
+}
+@keyframes send {
+  from {
+    stroke-dashoffset: 10;
+  }
+  to {
+    stroke-dashoffset: -421;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where(.landing) .routes {
+    animation: trace 2.4s ease-out 2 backwards;
+  }
+  :where(.landing) .pulse {
+    animation: send 1.9s linear 2 backwards;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.landing) *,
+  :where(.landing) :before,
+  :where(.landing) :after {
+    transition: none !important;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  :where(.landing) nav a:hover,
+  :where(.landing) summary:hover,
+  :where(.landing) .link:hover {
+    color: var(--accent);
+  }
+  :where(.landing) .link:hover svg,
+  :where(.landing) .contact:hover svg {
+    transform: translateX(3px);
+  }
+  :where(.landing) .button:hover,
+  :where(.landing) .contact:hover {
+    color: var(--night);
+    background: var(--color-accent-200);
+    border-color: var(--color-accent-200);
+  }
+  :where(.landing) .controls label:has(input:not(:checked)):hover span {
+    background: var(--color-accent-50);
+  }
+}
+@media (min-width: 941px) {
+  :where(.landing) .hero-grid {
+    padding-block: 32px 30px;
+  }
+  :where(.landing) .model {
+    width: 105%;
+    margin-left: 1%;
+  }
+}
+
+@media (max-width: 1170px) {
+  .landing {
+    --gutter: 5vw;
+  }
+  :where(.landing) .actions {
+    gap: 22px;
+  }
+  :where(.landing) .intro p {
+    max-width: 94%;
+  }
+  :where(.landing) .head nav {
+    gap: 26px;
+  }
+  :where(.landing) .experiment {
+    grid-template-columns: 33% 34% 33%;
+  }
+}
+@media (max-width: 940px) {
+  :where(.landing) .head {
+    height: 76px;
+    gap: 14px;
+  }
+  :where(.landing) .head .contact {
+    margin-left: auto;
+  }
+  :where(.landing) .head nav {
+    display: none;
+  }
+  :where(.landing) .menu {
+    display: flex;
+    width: 44px;
+    margin-right: -10px;
+  }
+  :where(.landing) .menu[aria-expanded="false"] svg + svg,
+  :where(.landing) .menu[aria-expanded="true"] svg:first-child {
+    display: none;
+  }
+  :where(.landing) .head nav.open {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    display: grid;
+    gap: 0;
+    background: var(--bg);
+    padding: 8px var(--gutter) 24px;
+    box-shadow: 0 18px 18px -16px color-mix(in srgb, var(--night) 20%, transparent);
+  }
+  :where(.landing) .head nav.open a {
+    justify-content: start;
+    min-height: 54px;
+    border-bottom: 1px solid var(--border);
+  }
+  :where(.landing) .hero-grid {
+    grid-template-columns: 48% 52%;
+    min-height: 494px;
+  }
+  :where(.landing) .intro h1 {
+    font-size: 5.45vw;
+  }
+  :where(.landing) .intro p {
+    font-size: 17px;
+    margin: 20px 0 24px;
+  }
+  :where(.landing) .intro {
+    padding: 0;
+  }
+  :where(.landing) .model {
+    width: 108%;
+  }
+  :where(.landing) .signal {
+    font-size: 14px;
+    margin-bottom: 19px;
+  }
+  :where(.landing) .actions {
+    gap: 15px;
+  }
+  :where(.landing) .actions a {
+    font-size: 14px;
+    gap: 6px;
+  }
+  :where(.landing) .actions .button {
+    padding: 0 13px;
+    min-height: 50px;
+  }
+  :where(.landing) .machine img {
+    width: 84%;
+  }
+  :where(.landing) .order p {
+    font-size: 16px;
+  }
+  :where(.landing) .experiment {
+    grid-template-columns: 36% 28% 36%;
+  }
+  :where(.landing) .item b,
+  :where(.landing) .item strong {
+    font-size: 14px;
+  }
+  :where(.landing) .receipt,
+  :where(.landing) .file {
+    font-size: 13px;
+  }
+  :where(.landing) .quote,
+  :where(.landing) .source {
+    padding: 20px 16px;
+  }
+  :where(.landing) .split,
+  :where(.landing) .people {
+    gap: 36px;
+  }
+}
+@media (max-width: 760px) {
+  .landing {
+    --gutter: clamp(20px, 5.8vw, 36px);
+  }
+  :where(.landing) .head {
+    height: 68px;
+    gap: 10px;
+  }
+  :where(.landing) .logo img {
+    width: 118px;
+    height: auto;
+  }
+  :where(.landing) .contact {
+    font-size: 14px;
+    gap: 7px;
+    padding: 0 13px;
+    min-height: 40px;
+  }
+  :where(.landing) .hero-grid {
+    grid-template-columns: 100%;
+    padding-block: 36px 28px;
+    gap: 26px;
+  }
+  :where(.landing) .intro {
+    max-width: 530px;
+  }
+  :where(.landing) .intro h1 {
+    font-size: clamp(36px, 10.6vw, 60px);
+  }
+  :where(.landing) .signal {
+    font-size: 14px;
+    margin-bottom: 17px;
+  }
+  :where(.landing) .intro p {
+    font-size: 17px;
+    margin: 18px 0 24px;
+    max-width: 28em;
+  }
+  :where(.landing) .model {
+    width: min(104%, 520px);
+    margin: auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  :where(.landing) .split,
+  :where(.landing) .people {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+  :where(.landing) .demo {
+    padding: 28px 0 34px;
+  }
+  :where(.landing) .experiment {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    margin: 20px auto 16px;
+  }
+  :where(.landing) .machine {
+    height: 88px;
+  }
+  :where(.landing) .machine img {
+    width: 100px;
+    position: absolute;
+    z-index: 2;
+  }
+  :where(.landing) .wires {
+    height: 68px;
+    width: 120px;
+    top: 17px;
+    transform: rotate(90deg);
+  }
+  :where(.landing) .sub {
+    font-size: 16px;
+    margin-top: 15px;
+  }
+  :where(.landing) .source,
+  :where(.landing) .quote {
+    padding: 17px 21px;
+  }
+  :where(.landing) .file {
+    font-size: 14px;
+  }
+  :where(.landing) .item {
+    margin-top: 6px;
+  }
+  :where(.landing) .item b,
+  :where(.landing) .item strong {
+    font-size: 15px;
+  }
+  :where(.landing) .order {
+    padding-bottom: 9px;
+    margin-bottom: 9px;
+  }
+  :where(.landing) .order p {
+    font-size: 16px;
+  }
+  :where(.landing) .order span {
+    font-size: 13px;
+  }
+  :where(.landing) .receipt {
+    padding-bottom: 12px;
+  }
+  :where(.landing) .controls label span {
+    padding: 11px clamp(9px, 3.2vw, 18px);
+    font-size: 14px;
+  }
+  :where(.landing) .controls small {
+    font-size: 12px;
+    margin-top: 9px;
+  }
+  :where(.landing) .section-top,
+  :where(.landing) .end {
+    align-items: start;
+  }
+  :where(.landing) .section-top {
+    gap: 8px;
+  }
+  :where(.landing) .section-top .link {
+    font-size: 14px;
+    gap: 4px;
+  }
+  :where(.landing) .section-top h2 {
+    font-size: clamp(25px, 7.5vw, 33px);
+  }
+  :where(.landing) .people p {
+    margin-top: 14px;
+  }
+  :where(.landing) h2 br,
+  :where(.landing) #preguntas h2 br {
+    display: none;
+  }
+  :where(.landing) .jump {
+    gap: 0 22px;
+  }
+  :where(.landing) .inside h1 {
+    font-size: clamp(31px, 8.5vw, 46px);
+  }
+  :where(.landing) .inside > .sub {
+    margin-bottom: 28px;
+  }
+  :where(.landing) .people h2 {
+    font-size: 24px;
+  }
+}
+@media (max-width: 370px) {
+  :where(.landing) .logo img {
+    width: 104px;
+  }
+  :where(.landing) .actions {
+    gap: 12px;
+  }
+  :where(.landing) .controls label span {
+    font-size: 13px;
+    padding: 11px 8px;
+  }
+  :where(.landing) .quote {
+    padding: 15px;
+  }
+  :where(.landing) .actions .button svg {
+    display: none;
+  }
+  :where(.landing) .actions .button {
+    padding: 0 10px;
+  }
+  :where(.landing) .actions a {
+    font-size: 13px;
+  }
+  :where(.landing) .signal {
+    font-size: 13px;
+  }
+  :where(.landing) .controls small {
+    font-size: 12px;
+  }
+  :where(.landing) .machine {
+    height: 80px;
+  }
+  :where(.landing) .machine img {
+    width: 90px;
+  }
+  :where(.landing) .intro h1 {
+    font-size: 10.9vw;
+  }
+}
+
+@media (min-width: 941px) and (max-height: 800px) {
+  :where(.landing) .head {
+    height: 78px;
+  }
+  :where(.landing) .hero-grid {
+    min-height: 510px;
+    padding-block: 20px;
+  }
+  :where(.landing) .model {
+    width: 98%;
+    margin-left: 3%;
+  }
+}
+
+
+/* Composición de la portada y franja de clientes */
+:where(.landing) .hero .intro {
+  padding-bottom: 12px;
+}
+:where(.landing) .hero-grid {
+  padding-block: 18px 26px;
+  min-height: unset;
+}
+:where(.landing) .hero .routes {
+  animation-iteration-count: 2;
+}
+:where(.landing) .roster .wrap {
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 3%;
+  align-items: center;
+  padding-block: 28px 32px;
+}
+:where(.landing) .roster p {
+  flex: none;
+  font-size: 14px;
+  color: var(--sub);
+}
+:where(.landing) .roster ul {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  list-style: none;
+  gap: 3.2%;
+  margin: 0;
+  padding: 0;
+}
+:where(.landing) .roster li {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+:where(.landing) .roster img {
+  opacity: 0.8;
+  filter: brightness(0) invert(1);
+  height: auto;
+  max-height: 52px;
+}
+:where(.landing) .roster li:nth-child(8) img {
+  max-height: 62px;
+}
+:where(.landing) .demo {
+  padding: clamp(58px, 6vw, 104px) 0;
+}
+
+/* Selectores de tareas y de casos */
+:where(.landing) .agent-nav,
+:where(.landing) .browse {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 2.4vw, 46px);
+}
+:where(.landing) .agent-nav {
+  margin: 28px auto 0;
+}
+:where(.landing) .agent-nav button,
+:where(.landing) .browse button {
+  color: var(--sub);
+  position: relative;
+  min-height: 46px;
+  letter-spacing: -0.015em;
+}
+:where(.landing) .agent-nav button {
+  font-size: clamp(16px, 1.3vw, 20px);
+}
+:where(.landing) .agent-nav button[aria-pressed="true"],
+:where(.landing) .browse button[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: bold;
+}
+:where(.landing) .agent-nav button::after,
+:where(.landing) .browse button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--copper);
+  transform: scaleX(0);
+  transition: transform 0.2s;
+}
+:where(.landing) .agent-nav button[aria-pressed="true"]::after,
+:where(.landing) .browse button[aria-pressed="true"]::after {
+  transform: none;
+}
+@media (hover: hover) {
+  :where(.landing) .agent-nav button:hover,
+  :where(.landing) .browse button:hover {
+    color: var(--accent);
+  }
+}
+:where(.landing) .experiment {
+  grid-template-columns: 32% 36% 32%;
+  margin: 40px auto;
+}
+:where(.landing) .machine img,
+:where(.landing) .factory,
+:where(.landing) .roster img {
+  pointer-events: none;
+}
+:where(.landing) .quote,
+:where(.landing) .source {
+  min-height: 242px;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+}
+:where(.landing) .quote .result p {
+  font-size: 15px;
+  color: var(--color-foreground);
+  margin: 19px 0 9px;
+  line-height: 1.36;
+}
+:where(.landing) .quote .result strong {
+  font: 700 clamp(23px, 2.1vw, 34px)/1.12 var(--font-mono);
+  display: block;
+  letter-spacing: -0.065em;
+}
+:where(.landing) .quote .result span {
+  display: block;
+  margin-top: 12px;
+  color: var(--color-accent-200);
+  font-size: 15px;
+  line-height: 1.35;
+}
+:where(.landing) .item b {
+  font-weight: 400;
+}
+:where(.landing) .item strong {
+  white-space: normal;
+  text-align: right;
+}
+:where(.landing) #casos .section-top {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 38px;
+}
+
+/* Casos y productos */
+:where(.landing) .showcase {
+  display: grid;
+  grid-template-columns: 40fr 56fr;
+  gap: 7%;
+  align-items: center;
+  margin-top: clamp(38px, 4vw, 72px);
+}
+:where(.landing) .showcase .copy {
+  max-width: 435px;
+}
+:where(.landing) .showcase h3,
+:where(.landing) .showcase h2 {
+  font-size: clamp(28px, 2.8vw, 46px);
+}
+:where(.landing) .copy .maker {
+  color: var(--accent);
+  margin-bottom: 16px;
+  font-size: 17px;
+  font-weight: 600;
+}
+:where(.landing) .copy p:not(.maker) {
+  margin: 20px 0 0;
+  font-size: clamp(17px, 1.34vw, 21px);
+  line-height: 1.48;
+  letter-spacing: -0.022em;
+}
+:where(.landing) .copy .more {
+  color: var(--sub);
+}
+:where(.landing) .copy .link {
+  color: var(--accent);
+  margin-top: 24px;
+}
+:where(.landing) .catalog {
+  padding-block: var(--gap);
+}
+:where(.landing) .catalog .showcase {
+  margin-top: 0;
+  border-top: 1px solid var(--border);
+  padding-block: clamp(44px, 5vw, 82px);
+}
+:where(.landing) .catalog .showcase:last-child {
+  padding-bottom: 0;
+}
+:where(.landing) .catalog + .jump {
+  margin-top: calc(-0.6 * var(--gap));
+  padding-bottom: 40px;
+}
+:where(.landing) .catalog .jump {
+  margin-bottom: 18px;
+}
+
+/* Recreaciones con datos ficticios */
+:where(.landing) .stage {
+  --wh: var(--color-surface);
+  --shade: var(--color-primary-mid);
+  --pale: var(--color-paper);
+  --shadow:
+    0 4px 5px rgb(from var(--night) r g b/.08), 0 23px 42px -12px rgb(from var(--night) r g b/.3);
+  background: var(--pale);
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  color: var(--color-ink);
+  aspect-ratio: 1.55;
+  min-width: 0;
+  container-type: inline-size;
+  padding: 10px 0 28px;
+}
+:where(.landing) .stage figcaption {
+  position: absolute;
+  bottom: 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--sub);
+  left: 0;
+  right: 0;
+}
+:where(.landing) .stage > div {
+  width: 68%;
+  font-size: clamp(13px, 2.6cqi, 19px);
+  line-height: 1.3;
+  letter-spacing: -0.018em;
+}
+:where(.landing) .stage.viaje,
+:where(.landing) .stage.foro,
+:where(.landing) .stage.locker,
+:where(.landing) .stage.caja {
+  background: var(--color-primary-mid);
+}
+:where(.landing) .stage.viaje figcaption,
+:where(.landing) .stage.foro figcaption,
+:where(.landing) .stage.locker figcaption,
+:where(.landing) .stage.caja figcaption {
+  color: var(--color-foreground);
+}
+:where(.landing) .stage .boarding,
+:where(.landing) .dispatch,
+:where(.landing) .attendance,
+:where(.landing) .ticket,
+:where(.landing) .calendar,
+:where(.landing) .balance {
+  border-radius: 2.3cqi;
+  background: var(--wh);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+:where(.landing) .stage .boarding {
+  transform: rotate(-4deg);
+  width: 65%;
+  background: var(--color-paper);
+}
+:where(.landing) .pass-top,
+:where(.landing) .flight,
+:where(.landing) .flight-info,
+:where(.landing) .stub,
+:where(.landing) .doc-head,
+:where(.landing) .run,
+:where(.landing) .assignment,
+:where(.landing) .sum,
+:where(.landing) .legend,
+:where(.landing) .balance > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+:where(.landing) .pass-top {
+  padding: 1.9cqi 4.6cqi;
+  font-size: 0.92em;
+  background: var(--copper);
+  font-weight: bold;
+}
+:where(.landing) .pass-top svg {
+  width: 4cqi;
+}
+:where(.landing) .flight {
+  padding: 2.8cqi 4.6cqi 0;
+}
+:where(.landing) .flight div {
+  font-size: 0.9em;
+}
+:where(.landing) .flight b {
+  font: 700 7.2cqi/1.2 var(--font-mono);
+  letter-spacing: -0.065em;
+  display: block;
+}
+:where(.landing) .flight div:last-child {
+  text-align: right;
+}
+:where(.landing) .flight > span {
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+}
+:where(.landing) .flight > span:before,
+:where(.landing) .flight > span:after {
+  content: "";
+  flex: 1;
+  border-top: 1px dashed var(--color-muted);
+}
+:where(.landing) .flight-info {
+  padding: 3.6cqi 4.6cqi;
+  font-size: 0.84em;
+  color: var(--sub);
+}
+:where(.landing) .flight-info b,
+:where(.landing) .balance span b {
+  display: block;
+  color: var(--ink);
+  font-size: 1.1em;
+  margin-top: 3px;
+}
+:where(.landing) .stub {
+  padding: 2.6cqi 4.6cqi;
+  position: relative;
+  border-top: 1px dashed var(--color-muted);
+  font-size: 0.85em;
+}
+:where(.landing) .stub::before,
+:where(.landing) .stub::after {
+  content: "";
+  background: var(--shade);
+  position: absolute;
+  width: 4cqi;
+  height: 4cqi;
+  border-radius: 50%;
+  top: -2cqi;
+  left: -2cqi;
+}
+:where(.landing) .stub::after {
+  left: auto;
+  right: -2cqi;
+}
+:where(.landing) .stub i {
+  margin-right: auto;
+  width: 22cqi;
+  height: 4.2cqi;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ink) 0 1px,
+    transparent 1px 4px,
+    var(--ink) 4px 7px,
+    transparent 7px 9px,
+    var(--ink) 9px 11px,
+    transparent 11px 13px
+  );
+}
+:where(.landing) .stage .paper-trail {
+  position: relative;
+  width: 79%;
+  height: 47cqi;
+}
+:where(.landing) .voucher,
+:where(.landing) .invoice {
+  background: var(--wh);
+  border-radius: 2cqi;
+  box-shadow: var(--shadow);
+  padding: 3.2cqi;
+  position: absolute;
+}
+:where(.landing) .voucher {
+  top: 3cqi;
+  left: 0;
+  width: 56%;
+  background: var(--shade);
+  color: var(--wh);
+  transform: rotate(-7deg);
+}
+:where(.landing) .doc-head {
+  font-size: 0.95em;
+  font-weight: 600;
+}
+:where(.landing) .voucher > b {
+  font: 700 4.2cqi/1.2 var(--font-mono);
+  letter-spacing: -0.06em;
+  display: block;
+  margin: 4cqi auto 1.5cqi;
+}
+:where(.landing) .voucher .doc-head {
+  justify-content: flex-start;
+}
+:where(.landing) .voucher svg {
+  color: var(--color-accent-200);
+}
+:where(.landing) .invoice {
+  bottom: 2cqi;
+  right: 0;
+  width: 56%;
+  transform: rotate(6deg);
+}
+:where(.landing) .invoice > div:not(.doc-head) {
+  padding-top: 2.8cqi;
+  margin-top: 2.8cqi;
+  border-top: 1px dashed var(--border);
+  font-size: 0.9em;
+}
+:where(.landing) .invoice > strong {
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font: 700 0.94em var(--font-mono);
+  margin: 3cqi 0 0.7cqi;
+  transform: rotate(-9deg);
+  border: 2px solid;
+  border-radius: 4px;
+  padding: 0.35em 0.7em;
+  color: var(--accent);
+}
+:where(.landing) .map {
+  position: relative;
+  background: var(--shade);
+  overflow: hidden;
+}
+:where(.landing) .map svg {
+  width: 100%;
+  display: block;
+}
+:where(.landing) .roads {
+  stroke: var(--color-muted);
+  stroke-width: 7;
+  opacity: 0.24;
+}
+:where(.landing) .map span {
+  position: absolute;
+  bottom: 2cqi;
+  right: 2cqi;
+  background: var(--night);
+  border-radius: 30px;
+  color: var(--wh);
+  padding: 1cqi 2.7cqi;
+  font-weight: 600;
+}
+:where(.landing) .run {
+  padding: 2.7cqi 4cqi;
+}
+:where(.landing) .run small {
+  display: block;
+  font-size: 0.85em;
+  color: var(--sub);
+  margin-bottom: 4px;
+}
+:where(.landing) .run s,
+:where(.landing) .run b {
+  font: 700 3.3cqi var(--font-mono);
+}
+:where(.landing) .run s {
+  color: var(--sub);
+}
+:where(.landing) .assignment {
+  justify-content: flex-start;
+  background: var(--color-accent-50);
+  padding: 1.8cqi 4cqi;
+  font-size: 0.9em;
+}
+:where(.landing) .attendance,
+:where(.landing) .ticket,
+:where(.landing) .calendar,
+:where(.landing) .balance {
+  padding: 4cqi;
+}
+:where(.landing) .attendance .doc-head,
+:where(.landing) .ticket .doc-head,
+:where(.landing) .calendar .doc-head {
+  margin-bottom: 3cqi;
+}
+:where(.landing) .doc-head span {
+  font-size: 0.86em;
+  font-weight: 400;
+  color: var(--sub);
+}
+:where(.landing) .att-row {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 2.45fr repeat(6, 1fr);
+  font-size: 0.86em;
+  padding: 1.65cqi 1.6cqi;
+  border-radius: 7px;
+}
+:where(.landing) .att-row span {
+  white-space: nowrap;
+}
+:where(.landing) .att-row i,
+:where(.landing) .legend i {
+  display: block;
+  width: 1.75cqi;
+  height: 1.75cqi;
+  margin: auto;
+  border-radius: 50%;
+  background: var(--shade);
+}
+:where(.landing) .att-row.highlight {
+  background: var(--color-accent-50);
+}
+:where(.landing) .attendance .absent {
+  background: transparent;
+  border: 1px solid var(--accent);
+}
+:where(.landing) .legend {
+  justify-content: flex-start;
+  font-size: 0.79em;
+  color: var(--secondary);
+  margin: 2.8cqi 0 0;
+}
+:where(.landing) .legend i {
+  margin: 0 0 0 3cqi;
+}
+:where(.landing) .legend i:first-child {
+  margin: 0;
+}
+:where(.landing) .bank {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.8cqi;
+  padding: 1.3cqi;
+  background: var(--night);
+  border-radius: 1cqi;
+}
+:where(.landing) .bank span {
+  color: var(--wh);
+  background: var(--shade);
+  padding: 2.1cqi 0;
+  text-align: center;
+  font: 700 1.1em var(--font-mono);
+  height: 21cqi;
+}
+:where(.landing) .bank span:after {
+  content: "";
+  display: block;
+  margin: 3cqi 1.2cqi 0 auto;
+  width: 1.5cqi;
+  height: 3.6cqi;
+  background: var(--night);
+  border: 1px solid var(--color-muted);
+}
+:where(.landing) .bank .lit {
+  background: var(--copper);
+  color: var(--night);
+}
+:where(.landing) .ticket p {
+  display: flex;
+  align-items: center;
+  gap: 0.8cqi;
+  margin-top: 3cqi;
+  font-size: 0.91em;
+}
+:where(.landing) .calendar svg {
+  color: var(--accent);
+}
+:where(.landing) .calendar .doc-head {
+  justify-content: start;
+}
+:where(.landing) .calendar .doc-head span {
+  margin-left: auto;
+}
+:where(.landing) .week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background: repeating-linear-gradient(
+    to right,
+    transparent 0 calc(100% / 7 - 1px),
+    var(--color-line-soft) calc(100% / 7 - 1px) calc(100% / 7)
+  );
+  padding: 1cqi 0 0;
+  text-align: center;
+  row-gap: 1cqi;
+}
+:where(.landing) .week span {
+  font: 400 0.91em var(--font-mono);
+}
+:where(.landing) .week b,
+:where(.landing) .week em {
+  font: 400 0.9em var(--font-sans);
+  border-radius: 7px;
+  padding: 2.2cqi 0;
+  color: var(--wh);
+  background: var(--shade);
+  grid-column: 3/6;
+  white-space: nowrap;
+  margin-top: 1.2cqi;
+}
+:where(.landing) .week em {
+  grid-column: 5/7;
+  background: var(--color-accent-50);
+  color: var(--ink);
+}
+:where(.landing) .balance > b {
+  display: block;
+  font: 700 4.6cqi var(--font-mono);
+  letter-spacing: -0.08em;
+}
+:where(.landing) .balance svg {
+  width: 100%;
+  display: block;
+  margin: 1cqi 0 3cqi;
+}
+:where(.landing) .balance span {
+  font-size: 0.86em;
+}
+:where(.landing) .balance span:last-child b {
+  color: var(--accent);
+}
+
+/* Prueba interactiva de la regla de descuento */
+:where(.landing) #como .split {
+  align-items: center;
+}
+:where(.landing) #como h2 {
+  font-size: clamp(32px, 3.2vw, 48px);
+}
+:where(.landing) .testbench {
+  background: var(--color-background);
+  border-radius: 18px;
+  padding: clamp(24px, 3.1vw, 46px);
+  border: 1px solid var(--border);
+}
+:where(.landing) .bench-head,
+:where(.landing) .slider,
+:where(.landing) #limits,
+:where(.landing) .outcome {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+:where(.landing) .bench-head {
+  font: 400 14px var(--font-mono);
+  color: var(--accent);
+  margin-bottom: 26px;
+}
+:where(.landing) .bench-head small {
+  margin-left: auto;
+  color: var(--sub);
+  font-family: var(--font-sans);
+  font-size: 13px;
+}
+:where(.landing) .testbench h3 {
+  font-size: clamp(22px, 1.8vw, 30px);
+  margin-bottom: 9px;
+}
+:where(.landing) .testbench p {
+  font-size: 16px;
+}
+:where(.landing) .slider,
+:where(.landing) #limits {
+  justify-content: space-between;
+  font-size: 15px;
+}
+:where(.landing) .slider {
+  margin-top: 26px;
+}
+:where(.landing) .slider output {
+  font: 700 26px var(--font-mono);
+  letter-spacing: -0.04em;
+}
+:where(.landing) #rebate {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  accent-color: var(--copper);
+  cursor: pointer;
+}
+:where(.landing) #limits {
+  color: var(--sub);
+}
+:where(.landing) #limits b {
+  color: var(--ink);
+  margin-left: 4px;
+}
+:where(.landing) .outcome {
+  align-items: start;
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+  gap: 14px;
+  margin-top: 26px;
+  min-height: 111px;
+}
+:where(.landing) .lamp {
+  width: 10px;
+  height: 10px;
+  background: var(--copper);
+  box-shadow: 0 0 12px var(--copper);
+  flex: none;
+  margin-top: 8px;
+  border-radius: 50%;
+}
+:where(.landing) .outcome.valid .lamp {
+  background: var(--color-surface);
+  box-shadow: 0 0 12px var(--color-muted);
+}
+:where(.landing) .outcome b {
+  color: var(--accent);
+}
+:where(.landing) .outcome.valid b {
+  color: var(--ink);
+}
+:where(.landing) .outcome p {
+  margin-top: 5px;
+}
+@media (max-width: 1170px) {
+  :where(.landing) .roster .wrap {
+    flex-direction: column;
+    gap: 12px;
+    padding-block: 20px;
+  }
+  :where(.landing) .quote,
+  :where(.landing) .source {
+    padding: 22px;
+  }
+  :where(.landing) .experiment {
+    grid-template-columns: 34% 32% 34%;
+  }
+  :where(.landing) .agent-nav button,
+  :where(.landing) .browse button {
+    font-size: 16px;
+  }
+  :where(.landing) .showcase {
+    gap: 4%;
+  }
+  :where(.landing) .stage {
+    aspect-ratio: 1.38;
+  }
+  :where(.landing) .stage figcaption {
+    bottom: 11px;
+  }
+}
+@media (max-width: 940px) {
+  :where(.landing) .stage > div {
+    width: 82%;
+  }
+  :where(.landing) .stage .boarding {
+    width: 76%;
+  }
+  :where(.landing) .stage .paper-trail {
+    width: 86%;
+  }
+  :where(.landing) .quote,
+  :where(.landing) .source {
+    padding: 17px;
+    min-height: 270px;
+  }
+  :where(.landing) .receipt {
+    font-size: 13px;
+    gap: 5px;
+  }
+  :where(.landing) .order p {
+    font-size: 17px;
+  }
+  :where(.landing) .item b,
+  :where(.landing) .item strong {
+    font-size: 14px;
+  }
+  :where(.landing) .demo .experiment {
+    grid-template-columns: 35% 30% 35%;
+  }
+  :where(.landing) .showcase h3,
+  :where(.landing) .showcase h2 {
+    font-size: 26px;
+  }
+  :where(.landing) #casos .section-top {
+    padding-bottom: 18px;
+    gap: 26px;
+  }
+  :where(.landing) #como .split {
+    grid-template-columns: 36% 60%;
+    gap: 4%;
+  }
+  :where(.landing) .testbench {
+    padding: 24px;
+  }
+}
+@media (max-width: 760px) {
+  :where(.landing) .roster ul {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px 5%;
+  }
+  :where(.landing) .roster .wrap {
+    padding-block: 24px 36px;
+    gap: 20px;
+  }
+  :where(.landing) .roster li img {
+    max-height: 38px;
+  }
+  :where(.landing) .roster li:nth-child(8) img {
+    max-height: 47px;
+  }
+  :where(.landing) .hero .intro {
+    padding-block: 0;
+  }
+  :where(.landing) .hero-grid {
+    padding-block: 35px 12px;
+    gap: 10px;
+  }
+  :where(.landing) .demo {
+    padding: 48px 0;
+  }
+  :where(.landing) .demo .experiment {
+    grid-template-columns: 1fr;
+    margin: 18px auto;
+    max-width: 460px;
+  }
+  :where(.landing) .source,
+  :where(.landing) .quote {
+    min-height: 0;
+    padding: 16px 20px;
+  }
+  :where(.landing) .quote .result p {
+    font-size: 14px;
+    margin: 12px 0 5px;
+  }
+  :where(.landing) .quote .result strong {
+    font-size: 25px;
+  }
+  :where(.landing) .quote .result span {
+    font-size: 14px;
+    margin-top: 6px;
+  }
+  :where(.landing) .agent-nav {
+    margin-top: 18px;
+    gap: 0 21px;
+    flex-wrap: wrap;
+    max-width: 300px;
+    margin-inline: auto;
+  }
+  :where(.landing) .agent-nav button,
+  :where(.landing) .browse button {
+    min-height: 44px;
+    font-size: 15px;
+  }
+  :where(.landing) .browse {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 12px;
+  }
+  :where(.landing) #casos .section-top {
+    padding: 0;
+    gap: 22px;
+    border: 0;
+  }
+  :where(.landing) .showcase,
+  :where(.landing) #como .split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+  :where(.landing) .showcase {
+    margin-top: 28px;
+  }
+  :where(.landing) .copy {
+    max-width: unset;
+  }
+  :where(.landing) .copy .maker {
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+  :where(.landing) .copy p:not(.maker) {
+    font-size: 16px;
+    margin-top: 12px;
+  }
+  :where(.landing) .copy .link {
+    margin-top: 12px;
+  }
+  :where(.landing) .catalog .jump {
+    gap: 0 15px;
+  }
+  :where(.landing) .stage {
+    aspect-ratio: 1.25;
+    max-width: 540px;
+    width: 100%;
+    margin: auto;
+    border-radius: 14px;
+  }
+  :where(.landing) .stage figcaption {
+    font-size: 12px;
+  }
+  :where(.landing) .testbench {
+    padding: 22px 20px;
+  }
+  :where(.landing) .bench-head {
+    font-size: 13px;
+  }
+  :where(.landing) .slider,
+  :where(.landing) #limits {
+    font-size: 14px;
+  }
+  :where(.landing) .outcome {
+    min-height: 105px;
+    margin-top: 18px;
+    padding-top: 17px;
+  }
+  :where(.landing) #como {
+    padding-block: 44px;
+  }
+  :where(.landing) #como h2 {
+    font-size: clamp(27px, 7vw, 33px);
+  }
+  :where(.landing) #como .split {
+    gap: 16px;
+  }
+  :where(.landing) #como .split .link {
+    margin-top: 10px;
+  }
+  :where(.landing) .bench-head {
+    margin-bottom: 17px;
+  }
+  :where(.landing) .slider {
+    margin-top: 16px;
+  }
+  :where(.landing) .testbench p {
+    font-size: 15px;
+  }
+}
+@media (max-width: 440px) {
+  :where(.landing) .stage > div {
+    font-size: 13px;
+    width: 90%;
+    border-radius: 10px;
+  }
+  :where(.landing) .stage .boarding {
+    width: 82%;
+  }
+  :where(.landing) .stage .paper-trail {
+    width: 89%;
+    height: 51cqi;
+  }
+  :where(.landing) .stage.cobro {
+    aspect-ratio: 1.21;
+  }
+  :where(.landing) .voucher > b {
+    font-size: 4.6cqi;
+  }
+  :where(.landing) .doc-head span {
+    font-size: 11px;
+  }
+  :where(.landing) .bank span {
+    height: 23cqi;
+  }
+  :where(.landing) .att-row {
+    font-size: 12px;
+  }
+  :where(.landing) .att-row i,
+  :where(.landing) .legend i {
+    width: 7px;
+    height: 7px;
+  }
+  :where(.landing) .att-row span {
+    margin-right: 4px;
+  }
+  :where(.landing) .controls label span {
+    font-size: 13px;
+    padding: 11px 10px;
+  }
+  :where(.landing) .controls fieldset {
+    gap: 0;
+  }
+  :where(.landing) .roster ul {
+    gap: 12px 4%;
+  }
+}
+@media (max-width: 360px) {
+  :where(.landing) .controls label span {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  :where(.landing) .agent-nav {
+    gap: 0 12px;
+  }
+  :where(.landing) .agent-nav button,
+  :where(.landing) .browse button {
+    font-size: 14px;
+  }
+  :where(.landing) .receipt {
+    font-size: 13px;
+  }
+  :where(.landing) .bench-head {
+    font-size: 12px;
+    gap: 6px;
+  }
+  :where(.landing) .bench-head small {
+    font-size: 12px;
+  }
+  :where(.landing) .stage {
+    aspect-ratio: 1.14;
+  }
+}
+@media (min-width: 941px) and (max-height: 800px) {
+  :where(.landing) .hero-grid {
+    min-height: unset;
+    padding-block: 12px 18px;
+  }
+  :where(.landing) .roster .wrap {
+    padding-block: 19px;
+  }
+  :where(.landing) .roster img {
+    max-height: 42px;
+  }
+}
+:where(.landing) .jump .link,
+:where(.landing) .copy .link,
+:where(.landing) #como .link {
+  padding-right: 5px;
+}
+
+:where(.landing) fieldset,
+:where(.landing) .form {
+  min-width: 0;
+}
+:where(.landing) #draft .actions {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+:where(.landing) .form button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+:where(.landing) #servicios summary {
+  display: list-item;
+  list-style: revert;
+}
+:where(.landing) #servicios summary::-webkit-details-marker {
+  display: revert;
+}

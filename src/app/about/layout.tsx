@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { OPEN_GRAPH_BASE, TWITTER_BASE } from "@/lib/site";
 
 const description =
-  "Estudio de servicios de IA para empresas argentinas de 50 a 600 personas. Conocé cómo trabajamos y quiénes somos: un equipo chico, desde 2023 en Buenos Aires.";
+  "Conocé a los cofundadores de Nautom, el estudio de Buenos Aires que construye sistemas y agentes de IA para PyMEs.";
 
 export const metadata: Metadata = {
   title: "Nosotros | Nautom",
