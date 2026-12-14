@@ -10,7 +10,7 @@ export const LINKEDIN_URL = "https://www.linkedin.com/company/nautom";
 const SHARE_IMAGE = {
   width: 1200,
   height: 630,
-  alt: "Nautom — Estudio de servicios de IA",
+  alt: "Nautom — Agentes de IA para tu PyME",
 };
 
 export const OPEN_GRAPH_BASE = {

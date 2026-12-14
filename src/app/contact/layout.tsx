@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { OPEN_GRAPH_BASE, TWITTER_BASE } from "@/lib/site";
 
 const description =
-  "Contactá a Nautom. Contanos tu desafío y te proponemos una solución con IA y automatización a medida para tu empresa.";
+  "Contactá a Nautom. Contanos qué tarea se repite en tu empresa y cómo la resuelven hoy.";
 
 export const metadata: Metadata = {
   title: "Contacto | Nautom",

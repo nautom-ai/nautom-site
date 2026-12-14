@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 const footerLinks = [
-  { href: "/#que-hacemos", label: "Qué hacemos" },
+  { href: "/#como", label: "Cómo trabajamos" },
   { href: "/casos", label: "Casos" },
   { href: "/productos", label: "Productos" },
   { href: "/productos#whatsapp", label: "WhatsApp Business" },

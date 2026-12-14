@@ -1,14 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Alias, Label, SectionHead } from "./ui";
+import { Label } from "./ui";
 
-// Productos digitales · el camino secundario, después del servicio.
-// Tres tarjetas (Locker Company, Nautom Alojamientos, Nautom Gestión) y el
-// bloque de WhatsApp Business. Meta revisa este bloque para la verificación de
-// Tech Provider: su texto y los links legales van tal cual, y #whatsapp es
-// destino del pie.
-
+// El contenido y el ancla de WhatsApp Business se conservan para la verificación de Meta.
 function ChatIcon({ className = "" }: { className?: string }) {
   return (
     <svg
@@ -22,63 +16,6 @@ function ChatIcon({ className = "" }: { className?: string }) {
     </svg>
   );
 }
-
-type Product = {
-  id: string;
-  name: string;
-  by: string;
-  domain: string;
-  image: { src: string; alt: string; width: number; height: number };
-  description: string;
-  whatsapp?: string;
-};
-
-const products: Product[] = [
-  {
-    id: "p-loc",
-    name: "Locker Company",
-    by: "Cliente",
-    domain: "the-locker-company.com",
-    image: {
-      src: "/images/productos/lockers.webp",
-      alt: "Sitio de Locker Company: lockers para eventos masivos, con la ilustración de un locker y el aviso del número y el código asignados.",
-      width: 1200,
-      height: 750,
-    },
-    description:
-      "Locker Company ofrece lockers para eventos masivos. Construimos y operamos su plataforma: venta por QR con Mercado Pago, asignación de cada locker con su código y avisos por WhatsApp. El público escanea y paga sin descargar ninguna app.",
-    whatsapp: "Con avisos por WhatsApp Business para el público",
-  },
-  {
-    id: "p-alo",
-    name: "Nautom Alojamientos",
-    by: "Producto de Nautom",
-    domain: "alojamientos.nautom.com",
-    image: {
-      src: "/images/productos/alojamientos.webp",
-      alt: "Inicio de Nautom Alojamientos (versión en inglés): gestión de reservas para alquileres temporarios, con un calendario de reservas ilustrado.",
-      width: 1200,
-      height: 750,
-    },
-    description:
-      "Gestión de reservas para alquileres temporarios. Panel web y app de iPhone para reservas, calendario, cobros, facturación y limpieza, con el calendario sincronizado con las plataformas de reservas.",
-    whatsapp: "Con asistente de WhatsApp Business para huéspedes",
-  },
-  {
-    id: "p-ges",
-    name: "Nautom Gestión",
-    by: "Producto de Nautom",
-    domain: "gestion.nautom.com",
-    image: {
-      src: "/images/productos/gestion.webp",
-      alt: "Dashboard de Nautom Gestión con datos de demo: saldo total, ingresos y egresos del mes, saldos por cuenta y estado de resultados.",
-      width: 580,
-      height: 363,
-    },
-    description:
-      "Gestión de caja para PyMEs. Saldos por cuenta, flujo de fondos, estado de resultados y conciliación bancaria, en un solo panel.",
-  },
-];
 
 const waPoints = [
   {
@@ -123,88 +60,10 @@ function LegalLink({ href, children }: { href: string; children: ReactNode }) {
   );
 }
 
-function ProductCard({ product }: { product: Product }) {
-  const { id, name, by, domain, image, description, whatsapp } = product;
+export default function WhatsAppBusiness() {
   return (
-    <article
-      aria-labelledby={id}
-      className="flex min-w-0 flex-col overflow-hidden rounded border border-line bg-white md:max-rail:flex-row"
-    >
-      <figure className="min-w-0 overflow-hidden border-b border-line bg-white md:max-rail:flex-[0_0_46%] md:max-rail:border-r md:max-rail:border-b-0">
-        <div className="flex h-7 items-center gap-2 overflow-hidden border-b border-line bg-surface px-2.5 font-mono text-[11px] whitespace-nowrap text-ink-3">
-          <span
-            aria-hidden="true"
-            className="h-1.5 w-[18px] flex-none bg-[radial-gradient(circle,var(--color-line)_0_2.6px,transparent_3px)] bg-size-[6px_6px] bg-repeat-x"
-          />
-          {domain}
-        </div>
-        <Image
-          src={image.src}
-          alt={image.alt}
-          width={image.width}
-          height={image.height}
-          sizes="(min-width: 1280px) 384px, (min-width: 961px) 30vw, (min-width: 768px) 42vw, 100vw"
-          className="block aspect-[16/10] h-auto w-full object-cover object-left-top"
-        />
-      </figure>
-      <div className="flex min-w-0 flex-1 flex-col px-[22px] pt-5 pb-[22px]">
-        <h3
-          id={id}
-          className="font-mono text-[19px] leading-[1.25] font-bold tracking-[-0.01em] text-ink"
-        >
-          {name}
-        </h3>
-        <p className="mt-1 font-mono text-[12px] leading-[1.5] text-ink-3">
-          {by}{" "}
-          <span className="block whitespace-nowrap">{domain}</span>
-        </p>
-        <p className="mt-3 text-[15px] leading-[1.6] text-ink-2">{description}</p>
-        {whatsapp && (
-          <p className="mt-auto pt-4">
-            <a
-              href="#whatsapp"
-              className="group flex items-center gap-2.5 border-t border-line-soft pt-3.5 text-sm leading-[1.55] font-medium text-ink no-underline"
-            >
-              <ChatIcon className="text-accent-700" />
-              <span className="underline decoration-1 underline-offset-4 group-hover:decoration-2">
-                {whatsapp}
-              </span>
-            </a>
-          </p>
-        )}
-      </div>
-    </article>
-  );
-}
-
-export default function Products() {
-  return (
-    <section
-      id="productos"
-      aria-labelledby="prod-title"
-      className="on-light bg-paper py-sec text-ink"
-    >
-      <Alias id="products" />
+    <section className="on-light bg-surface pb-sec text-ink" aria-labelledby="wa-title">
       <div className="wrap">
-        <SectionHead
-          tone="paper"
-          label="Productos digitales"
-          titleId="prod-title"
-          titleClassName="text-h2-sm max-w-[30ch]"
-          title={
-            <>
-              ¿Querés lanzar un producto digital? También&nbsp;lo construimos y&nbsp;lo operamos.
-            </>
-          }
-          lead="Diseñamos, construimos y operamos plataformas completas, con web, app, cobros y avisos por WhatsApp. Lo hacemos para clientes, como Locker Company, y en productos propios."
-        />
-
-        <div className="mt-[clamp(32px,3.6vw,48px)] grid grid-cols-1 gap-6 rail:grid-cols-3">
-          {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
-
         <div
           id="whatsapp"
           role="region"
