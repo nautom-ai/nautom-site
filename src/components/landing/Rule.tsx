@@ -49,7 +49,7 @@ export default function Rule() {
             aria-describedby="limits"
             onChange={(e) => {
               setDiscount(e.currentTarget.valueAsNumber);
-              updateExample("como", { descuento: e.currentTarget.value });
+              updateExample("como", { descuento: e.currentTarget.value }, "continuous");
             }}
           />
           <div id="limits">
